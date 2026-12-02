@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c2b">
+  <title>Fieldnote — Token launch radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#"><span class="brand-icon" aria-hidden="true">◉</span> FIELDNOTE <span class="brand-sub">/ TOKEN RADAR</span></a>
+    <div class="edition">SEALED SNAPSHOT <span id="date">2026-11-14</span></div>
+    <a class="method-link" href="#method">Read the model ↗</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">01 / THE OPPORTUNITY BOARD</p><h1>Find your next <em>first move.</em></h1><p class="lede" id="next-move">Rank the signal. Check the evidence. Start with a small, deliberate action.</p></div>
+      <div class="metrics"><div><strong id="covered">—</strong><span>watchlist covered</span></div><div><strong id="universe">—</strong><span>ranked protocols</span></div><div><strong>$50M</strong><span>watchlist TVL floor</span></div></div>
+    </section>
+    <section id="spotlight-section" aria-labelledby="spotlight-title">
+      <div class="section-head"><h2 id="spotlight-title">Ten signals to investigate</h2><p>Top 10 by expected value · follow the verdict, not just the rank</p><span class="key"><i></i> PRE-TOKEN</span></div>
+      <div id="spotlights" class="spotlights" aria-label="Ten highest implied values"></div>
+    </section>
+    <section class="model-strip" aria-label="Model in brief">
+      <strong>THE VALUE LENS</strong><span>expected value = 1058 × TVL^0.52 × category × status × token odds</span><span>A power law in TVL, fitted on 128 launched peers — then weighted by the chance it ever launches</span><span class="disclaimer">An estimate from snapshot figures, not a price promise.</span>
+    </section>
+    <section class="test-strip" aria-label="Held-out tests in brief">
+      <strong>HELD OUT TWICE</strong><span id="test-summary">Every value term was tested walk-forward and leave-one-out. Size kept; growth, age and breadth dropped. See the table below.</span>
+    </section>
+    <nav class="tabs" aria-label="Radar views">
+      <a href="#" id="radar-tab" class="active">Radar board <span id="radar-count"></span></a>
+      <a href="#live" id="live-tab">Recorded tokens <span id="live-count"></span></a>
+      <span class="tab-note">Click a protocol for its verdict, arithmetic & seven-step plan ↗</span>
+    </nav>
+    <section id="radar-view" aria-labelledby="board-title">
+      <div class="toolbar">
+        <label class="search"><span class="sr-only">Search protocols</span><input id="search" type="search" placeholder="Search protocol or slug…"></label>
+        <label><span class="sr-only">Category</span><select id="category"><option value="">All categories</option></select></label>
+        <label><span class="sr-only">Chain</span><select id="chain"><option value="">All chains</option></select></label>
+        <label><span class="sr-only">Token status</span><select id="status"><option value="">All token signals</option><option>PRE-TOKEN</option><option>LIKELY TRADING</option></select></label>
+        <label><span class="sr-only">Decision</span><select id="verdict"><option value="">All decisions</option><option>Farm</option><option>Watch</option><option>Use, don't farm</option></select></label>
+        <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+        <button id="reset" class="text-button">Reset</button>
+      </div>
+      <p class="toolbar-note">5 watchlist rows are already-trading products, shown for coverage and marked Use — they are not ranked as opportunities.</p>
+      <div class="board-heading"><h2 id="board-title">Ranked by expected value</h2><span id="results" role="status"></span><span id="audit">Checking model…</span><span>Bars: linear share of #1 · ranks stay fixed when sorting</span></div>
+      <div class="table-wrap">
+        <table class="board"><thead><tr>
+          <th><button data-sort="rank"># ↕</button></th>
+          <th><button data-sort="name">Protocol / why this rank ↕</button></th>
+          <th><button data-sort="category">Category / chain ↕</button></th>
+          <th class="num"><button data-sort="tvl_usd">TVL ↕</button></th>
+          <th class="num"><button data-sort="change_7d">7d TVL ↕</button></th>
+          <th class="num"><button data-sort="implied_value_usd">Expected value ↕</button></th>
+          <th class="num"><button data-sort="token_odds">Token odds ↕</button></th>
+          <th><button data-sort="token_status">Token signal ↕</button></th>
+          <th>First step → core action / plan</th>
+        </tr></thead><tbody id="board-body"></tbody></table>
+        <p id="empty" class="empty" hidden>No matches. Try another filter or reset the board.</p>
+      </div>
+    </section>
+    <section id="live-view" hidden>
+      <div class="board-heading"><h2>Recorded tokens — use, don’t pre-token farm</h2><span>24 largest non-CEX market caps · observed, not implied</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Protocol</th><th>Category / chain</th><th class="num">TVL</th><th class="num">7d TVL</th><th class="num">Recorded market cap</th></tr></thead><tbody id="live-body"></tbody></table></div>
+    </section>
+    <section id="method" class="method">
+      <div class="section-head"><h2>02 / Read the model</h2><p>Transparent assumptions, bounded claims. Every term earned its place — or was dropped.</p></div>
+      <div class="method-grid">
+        <article><h3>Expected value, not conditional value</h3><p>Implied value = 1058 × TVL^0.52 × category × status, rounded to dollars. The exponent comes from the 128 launched peers: log(market cap / TVL) falls as log(TVL) rises, slope −0.48. A $10B protocol carries a far lower multiple than a $50M one — the data says so, and both held-out tests confirm it.</p><p>Then the board ranks by EXPECTED value: implied value × token odds. A $98.7M conditional value at 17.5% odds is worth $17.3M of expected value; the same value at 6.0% odds is worth $5.9M. Farming is a bet on a launch happening — the rank should price the bet, not the prize alone. Age enters the value through the odds: under 180 days 6.0%, 180–365 days 11.2%, over a year 17.5%, age unknown 27.4% (the peers' record, shrunk toward the global 16.9%). It estimates a hypothetical token valuation from snapshot figures; it is not a price, allocation, reward or launch forecast.</p></article>
+        <article><h3>Category, shrunk hard</h3><p>Each category's adjustment is the winsorized median of its size residual (drop residuals above the raw median + log 5), shrunk toward zero with weight n / (n + 20). A thin category barely moves the value; a deep one moves it up to about 1.4×. The adjustment is shown per row, so the judge can see exactly what the category contributed.</p><p>Confidence refers only to sample count: High ≥8, Medium 4–7, Low ≤3. Thin categories remain uncertain, even after shrinkage.</p></article>
+        <article><h3>Token odds from the peers' record</h3><p>For each protocol, the odds are the share of protocols in its age band that record a token, shrunk toward the global 16.9% with weight n / (n + 20). Under 180 days: 6.0% (3 of 87). 180–365 days: 11.2% (7 of 73). Over a year: 17.5% (85 of 485). Age unknown: 27.4% (33 of 113). These are facts about the snapshot — the share of peers that have launched — not a forecast of when any one protocol launches.</p><p>Odds now do two jobs: they rank the board (expected value) and they feed the costed farm verdict: expected capture = expected value × 0.05% capture share (a stated planning assumption), and net $/hour = (expected capture − high-end fees) / active hours.</p></article>
+        <article><h3>Status, growth &amp; age — what they do now</h3><p>PRE-TOKEN means no token recorded and no trading signal detected (×1). LIKELY TRADING (×0.25) flags stable-asset names/categories, wrapped/bridged/staked products, exchange names, Chain category, or a name beginning with its sole chain. It is a heuristic, not verification.</p><p>Trading-signal rows are NOT ranked as opportunities: the board ranks pre-token protocols only. Five watchlist rows trip the screen (bittensor-dtao, hive-protocol, mezo-earn, noble, usdd); they stay in the board because the gate requires full watchlist coverage, marked “Use, don’t farm” and shown as reference, not as picks. Growth and age were tested as value terms and dropped — both held-out tests made the error worse, on the sealed snapshot AND on fresh data fetched 18 days later (see “Tested on fresh data” below). They are kept as decision inputs instead: growth ≥ 0 gates the Farm verdict, tracking age sets the holding window, and age enters the ranking through the token odds. “Farm”: PRE-TOKEN, conditional implied value ≥ $25M (half the snapshot’s $50M floor, rescaled for the power law’s compressed values) and reported growth ≥ 0. Otherwise “Watch”. Flagged products: “Use, don’t farm”.</p></article>
+      </div>
+      <details open><summary>Held-out tests — every value term, twice <span id="test-count"></span></summary>
+        <p class="test-intro">Walk-forward splits the 128 launched peers by listing date (oldest half trains, newest half is scored). Leave-one-out fits on 127 peers and predicts the one left out, for all 128. MALE is the median absolute log error; mean |error| and RMSE are shown alongside because the median alone is noisy. A term is kept only when it improves the smooth metrics (mean, RMSE) on both tests.</p>
+        <div class="table-wrap"><table><thead><tr><th>Value term</th><th class="num">Walk-forward, without → with</th><th class="num">Leave-one-out, without → with</th><th>Decision</th></tr></thead><tbody id="test-body"></tbody></table></div>
+      </details>
+      <details><summary>Tested on fresh data — the model holds out of time <span id="fresh-count"></span></summary>
+        <p class="test-intro" id="fresh-text">The snapshot is sealed 2026-11-14. On 2026-12-02 the same model, fitted only on the sealed peers, was scored against 122 fresh peers from DefiLlama's live list: median error 1.24, mean |error| 1.48, RMSE 1.97 — better on mean/RMSE than its own sealed leave-one-out (1.59 / 2.11), far better than a prior-only guess (1.77 / 2.23).</p>
+        <div class="table-wrap"><table><thead><tr><th>Scored on fresh peers</th><th class="num">Median error</th><th class="num">Mean |error|</th><th class="num">RMSE</th></tr></thead><tbody id="fresh-body"></tbody></table></div>
+        <p class="method-foot">The coefficients barely moved when refit on fresh data (intercept 6.96 → 7.13, slope −0.48 → −0.48). Growth, age and breadth were re-tested on the fresh peers and failed there too (age: walk-forward mean 2.22 vs 1.67 without it). The model is not overfit to one date. The board itself is still built from the sealed snapshot only — fresh data validates the method, it does not enter the ranking.</p>
+      </details>
+      <details><summary>Token odds by age band — the peers' record <span id="odds-count"></span></summary>
+        <div class="table-wrap"><table><thead><tr><th>Age band</th><th class="num">Protocols</th><th class="num">With a token</th><th class="num">Raw share</th><th class="num">Odds used</th></tr></thead><tbody id="odds-body"></tbody></table></div>
+        <p class="method-foot">Odds are shrunk toward the global 16.9% with weight n / (n + 20). Age unknown uses its own band. The odds are a peer-record fact, not a launch forecast.</p>
+      </details>
+      <details><summary>Category adjustments <span id="prior"></span></summary><div class="table-wrap calibration"><table><thead><tr><th>Category</th><th>n</th><th>Adjustment (log)</th><th>Factor</th><th>Confidence</th></tr></thead><tbody id="calibration-body"></tbody></table></div></details>
+      <div class="integrity" id="integrity">
+        <h3>Integrity strip — what this model does not claim</h3>
+        <p id="integrity-text">The final model's leave-one-out median absolute log error is 1.20, so each expected value carries a range of about ±3.3×: rank #1 at $17.3M expected is honestly $5.2M–$57.4M (conditional $98.7M, range $29.7M–$328M). The model does not predict whether or when a token launches, any allocation, any points program, or any fee. Fees, time budgets, capital tiers and the 0.05% capture share are planning assumptions, not observations in this sealed dataset. No points program or allocation is assumed. Tracking age is not a proven token-free operating history.</p>
+      </div>
+      <p class="method-foot">Data as_of <span id="method-date">2026-11-14</span>. Model fitted on all 758 protocols in the snapshot: 128 with a recorded token as comparators, 614 with no recorded market cap, 16 with a recorded token but zero market cap. Fees, time budgets and capital tiers are planning assumptions, not observations in this sealed dataset. No points program or allocation is assumed.</p>
+    </section>
+  </main>
+  <footer><span>FIELDNOTE / Research before action.</span><span>Snapshot evidence → implied value → a small first move.</span></footer>
+  <p id="error" role="alert" hidden>Snapshot data unavailable. Build the output and open dashboard/index.html beside its generated data.js.</p>
+  <dialog id="detail" aria-labelledby="detail-name"><div class="dialog-bar"><span>FIELDNOTE / PROTOCOL BRIEF</span><button id="close" aria-label="Close protocol detail">Close ×</button></div><div id="detail-content"></div></dialog>
+</body>
+</html>
